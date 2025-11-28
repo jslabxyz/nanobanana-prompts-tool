@@ -16,3 +16,6 @@
 - [x] Implement authentication check for adding prompts
 - [x] Add navigation to "Add Prompt" page
 - [x] Test prompt creation functionality
+- [ ] Initialize git repository
+- [ ] Create .gitignore file
+- [ ] Push code to GitHub
