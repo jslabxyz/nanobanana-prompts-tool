@@ -1,11 +1,10 @@
-import { eq } from "drizzle-orm";
+import { eq, like, or, desc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, categories, prompts, InsertCategory, InsertPrompt } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
-// Lazily create the drizzle instance so local tooling can run without a DB.
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
@@ -89,4 +88,74 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Category helpers
+export async function getAllCategories() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(categories).orderBy(categories.name);
+}
+
+export async function getCategoryBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(categories).where(eq(categories.slug, slug)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function insertCategory(category: InsertCategory) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.insert(categories).values(category);
+}
+
+// Prompt helpers
+export async function getAllPrompts() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(prompts).where(eq(prompts.isPublic, 1)).orderBy(desc(prompts.createdAt));
+}
+
+export async function getPromptsByCategory(categoryId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(prompts)
+    .where(eq(prompts.categoryId, categoryId))
+    .orderBy(desc(prompts.createdAt));
+}
+
+export async function getPromptById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(prompts).where(eq(prompts.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function searchPrompts(query: string) {
+  const db = await getDb();
+  if (!db) return [];
+  const searchPattern = `%${query}%`;
+  return await db.select().from(prompts)
+    .where(
+      or(
+        like(prompts.title, searchPattern),
+        like(prompts.description, searchPattern),
+        like(prompts.prompt, searchPattern)
+      )
+    )
+    .orderBy(desc(prompts.createdAt));
+}
+
+export async function insertPrompt(prompt: InsertPrompt) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(prompts).values(prompt);
+  return result;
+}
+
+export async function getUserPrompts(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(prompts)
+    .where(eq(prompts.userId, userId))
+    .orderBy(desc(prompts.createdAt));
+}
