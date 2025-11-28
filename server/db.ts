@@ -148,8 +148,19 @@ export async function searchPrompts(query: string) {
 export async function insertPrompt(prompt: InsertPrompt) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
-  const result = await db.insert(prompts).values(prompt);
-  return result;
+  
+  // Set default source to JSLabs
+  const promptWithSource = {
+    ...prompt,
+    source: "JSLabs",
+    sourceUrl: "https://www.jsher.com",
+  };
+  
+  const result = await db.insert(prompts).values(promptWithSource);
+  const insertId = Number(result[0].insertId);
+  
+  // Return the created prompt
+  return await getPromptById(insertId);
 }
 
 export async function getUserPrompts(userId: number) {

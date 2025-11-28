@@ -7,7 +7,12 @@
 - [x] Build homepage with category navigation
 - [x] Implement prompt detail view with copy functionality
 - [x] Add search functionality across prompts
-- [ ] Enable users to add custom prompts
+- [x] Enable users to add custom prompts
 - [x] Test all features locally
-- [ ] Create deployment checkpoint
+- [x] Create deployment checkpoint
 - [ ] Provide Vercel deployment instructions
+- [x] Update all prompt sources to JSLabs (https://www.jsher.com)
+- [x] Create "Add Prompt" page with form
+- [x] Implement authentication check for adding prompts
+- [x] Add navigation to "Add Prompt" page
+- [x] Test prompt creation functionality

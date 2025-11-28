@@ -7,6 +7,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import PromptDetail from "./pages/PromptDetail";
 import CategoryPage from "./pages/CategoryPage";
+import AddPrompt from "./pages/AddPrompt";
 
 function Router() {
   return (
@@ -14,6 +15,7 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path={"/prompt/:id"} component={PromptDetail} />
       <Route path={"/category/:slug"} component={CategoryPage} />
+      <Route path={"/add-prompt"} component={AddPrompt} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
     </Switch>

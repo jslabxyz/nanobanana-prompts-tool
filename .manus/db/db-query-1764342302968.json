@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE prompts SET source = 'JSLabs', sourceUrl = 'https://www.jsher.com'",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2wGkNZXLwRhpU6f.0daa5d29bcad --database BSqTEpx59MiZSG7NuJNf58 --execute UPDATE prompts SET source = 'JSLabs', sourceUrl = 'https://www.jsher.com'",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 177
+}

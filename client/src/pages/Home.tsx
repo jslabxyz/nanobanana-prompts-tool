@@ -1,14 +1,16 @@
 import { trpc } from "@/lib/trpc";
+import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Search, Sparkles, Copy, ExternalLink } from "lucide-react";
+import { Search, Sparkles, Copy, ExternalLink, Plus } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
 import { toast } from "sonner";
 
 export default function Home() {
+  const { isAuthenticated } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearching, setIsSearching] = useState(false);
 
@@ -38,11 +40,21 @@ export default function Home() {
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-10">
         <div className="container py-6">
-          <div className="flex items-center gap-3 mb-4">
-            <Sparkles className="h-8 w-8 text-primary" />
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-              Nano Banana Prompts
-            </h1>
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <Sparkles className="h-8 w-8 text-primary" />
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                Nano Banana Prompts
+              </h1>
+            </div>
+            {isAuthenticated && (
+              <Link href="/add-prompt">
+                <Button>
+                  <Plus className="h-4 w-4 mr-2" />
+                  Add Prompt
+                </Button>
+              </Link>
+            )}
           </div>
           <p className="text-muted-foreground">
             A curated collection of the best AI image generation prompts for Nano Banana Pro
